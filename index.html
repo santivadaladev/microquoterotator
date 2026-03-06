@@ -1,0 +1,25 @@
+<div id="quote">Clicca Next per una citazione!</div>
+<button id="nextBtn">Next</button>
+
+<script>
+const quotes = [
+  "Sogna in grande.",
+  "Non mollare mai.",
+  "Fai un passo alla volta.",
+  "La pratica rende perfetti.",
+  "Ridi ogni giorno."
+];
+
+const quoteDiv = document.getElementById('quote');
+const btn = document.getElementById('nextBtn');
+
+btn.addEventListener('click', () => {
+  const q = quotes[Math.floor(Math.random()*quotes.length)];
+  quoteDiv.style.opacity = 0;
+  setTimeout(()=>{quoteDiv.innerText = q; quoteDiv.style.opacity = 1}, 200);
+});
+</script>
+
+<style>
+#quote { transition: opacity 0.3s ease; font-size: 1.2rem; margin-bottom:10px; }
+</style>
